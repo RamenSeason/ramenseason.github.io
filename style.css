@@ -28,8 +28,10 @@ body{font-size:25px}
 main{max-width:868px}
 #home h1{font-size:68px}
 #home p{margin-top:20px}
-.page h1{font-size:50px;margin:72px 0 56px}
+.page h1{font-size:42px;margin:64px 0 48px}
+a.back{font-size:21px}
 .cover{margin-bottom:64px}
 .face{width:160px;height:160px}
 }
-@media(min-width:1100px){.cover{width:min(1120px,100vw - 80px);margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:1100px){.cover{width:min(1120px,100vw - 80px);margin-left:50%;transform:translateX(-50%)}
+[id^="episode-"] .back,[id^="episode-"] h1{margin-left:calc(50% - min(560px,50vw - 40px))}}

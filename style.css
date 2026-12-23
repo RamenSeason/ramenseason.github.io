@@ -23,3 +23,13 @@ a:hover{text-decoration:underline;text-decoration-thickness:1px}
 .end{margin-top:64px}
 [hidden]{display:none}
 @media(max-width:600px){body{font-size:20px}#home h1{font-size:38px}.page h1{font-size:29px;margin:48px 0 36px}}
+@media(min-width:900px){
+body{font-size:25px}
+main{max-width:868px}
+#home h1{font-size:68px}
+#home p{margin-top:20px}
+.page h1{font-size:50px;margin:72px 0 56px}
+.cover{margin-bottom:64px}
+.face{width:160px;height:160px}
+}
+@media(min-width:1100px){.cover{width:min(1120px,100vw - 80px);margin-left:50%;transform:translateX(-50%)}}

@@ -18,6 +18,7 @@ h1,h2{font-weight:400;font-size:inherit;margin:0;text-wrap:balance}
 #episode-0 .find{text-align:left;hyphens:none}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}
 a.back{text-decoration:none;display:inline-block;padding:8px 0}
+.cup{height:1.8em;width:auto;vertical-align:-.05em}
 a:hover{text-decoration:underline;text-decoration-thickness:1px}
 :focus-visible{outline:1px solid;outline-offset:5px}
 .cover{display:block;width:100%;height:auto;margin:0 0 44px}
@@ -37,4 +38,4 @@ a.back{font-size:21px}
 .face{width:160px;height:160px}
 }
 @media(min-width:1100px){.cover{width:min(1120px,100vw - 80px);margin-left:50%;transform:translateX(-50%)}
-[id^="episode-"] .back,[id^="episode-"] h1,[id^="episode-"] .read{margin-left:calc(50% - min(560px,50vw - 40px))}}
+[id^="episode-"] .back:not(.end),[id^="episode-"] h1,[id^="episode-"] .read{margin-left:calc(50% - min(560px,50vw - 40px))}}

@@ -28,9 +28,11 @@ body{margin:0;background:var(--paper);color:var(--ink);font:20px/1.5 "EB Garamon
 main{height:100vh;height:100dvh;display:flex;flex-direction:column}
 #stage{isolation:isolate;flex:1;min-height:0;position:relative;touch-action:pan-y;overflow:hidden;cursor:pointer}
 #book{position:absolute;inset:0}
-.sheet{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;visibility:hidden}
-.face{position:absolute;inset:0;background:var(--paper);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
-.back{transform:rotateY(180deg)}
+.sheet{position:absolute;inset:0;visibility:hidden}
+.face{position:absolute;inset:0;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+/* A page's front lies right of the spine and its back left of it. */
+.front{transform-origin:0 50%}
+.back{left:-100%;right:100%;transform-origin:100% 50%}
 .shade{position:absolute;inset:0;background:#1b1916;opacity:0;pointer-events:none}
 .pic{flex:1 1 0;min-height:30%;position:relative;overflow:hidden;background:#20242e}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none}
@@ -63,7 +65,7 @@ h1{margin:.1em 0 .28em;font-weight:400;font-size:5.9cqw;line-height:1.15}
 .foot.bare{color:#f3eee2;text-shadow:0 0 8px #000,0 0 3px #000}
 .foot.bare>:not(.no){visibility:hidden}
 .spread .foot{inset:auto 11% 26px;font-size:16px}
-.spread .back{left:-1px} /* overlaps the spine, so no light line shows between the halves */
+.spread .back{left:calc(-100% + 1px);right:calc(100% - 1px)} /* overlaps the spine, so no light line shows between the halves */
 .over{position:absolute;z-index:1;left:15%;top:53%;width:67%;color:#f6f1e6;font-size:var(--fs,20px);line-height:1.5;text-shadow:0 0 14px #0b0d14,0 0 5px #0b0d14}
 .over::before{content:"";position:absolute;inset:-22% -16%;z-index:-1;background:radial-gradient(closest-side,#0b0d14a6 40%,transparent)}
 .over p{margin:0;text-wrap:pretty}
@@ -123,7 +125,7 @@ body:not(.spread) #where{font-size:20px;color:#57524a}
 body:not(.spread) .text{flex:1;display:flex}
 .spread,.spread nav{background:var(--desk)}
 .spread #book{inset:auto;top:50%;left:50%;width:var(--w);height:var(--h)}
-.spread .sheet{box-shadow:0 10px 34px #1b19161f}
+.spread .face{box-shadow:0 10px 34px #1b19161f}
 .spread .front::after,.spread .back::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#1b191624,transparent 7%)}
 .spread .back::after{background:linear-gradient(270deg,#1b191624,transparent 7%)}
 .spread .text{flex:1;display:flex;padding:36px 11% 88px}
@@ -266,12 +268,13 @@ function draw(){
     const p=clamp(pos-i,0,1), lift=Math.sin(p*Math.PI);
     const seen=p<1?i<=Math.ceil(pos):spread&&i===Math.ceil(pos)-1||spread&&i===Math.floor(pos)-1;
     el.style.visibility=seen?'visible':'hidden';
-    // Safari can show a turned page's words mirrored, so the side facing away is hidden outright.
-    el.children[0].style.visibility=seen&&p<=.5?'visible':'hidden';
-    el.children[1].style.visibility=seen&&p>.5?'visible':'hidden';
+    // Each side turns by itself and only the one facing the reader shows. A page at rest has no
+    // transform at all: Safari mixed up the two sides when they shared one turning sheet.
+    const [front,back]=el.children, turn=a=>a?`perspective(${spread?2600:1500}px) rotateY(${a}deg)`:'none';
+    front.style.visibility=seen&&p<=.5?'visible':'hidden'; front.style.transform=turn(p<=.5?-180*p:0);
+    back.style.visibility=seen&&p>.5?'visible':'hidden'; back.style.transform=turn(p>.5?180-180*p:0);
     el.inert=!(seen&&(i===target||spread&&i===target-1));
     el.style.zIndex=p>.5?i:sheets.length*2-i;
-    el.style.transform=`perspective(${spread?2600:1500}px) rotateY(${-180*p}deg)`;
     const under=p===0&&i>pos?(1-(pos-i+1))*.28:0;
     for(const s of el.querySelectorAll('.shade'))s.style.opacity=lift*.22+under;
   });

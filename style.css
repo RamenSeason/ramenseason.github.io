@@ -5,15 +5,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:21px/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
 main{max-width:620px;margin:auto;padding:clamp(72px,16vh,170px) 24px 120px}
 h1,h2{font-weight:400;font-size:inherit;margin:0;text-wrap:balance}
-#home h1{font-size:44px;line-height:1.1}
+#home h1{font-size:44px;line-height:1.1;margin-top:72px}
 #home p{margin:14px 0 0}
 #home h2{margin:88px 0 0}
-#home:not([hidden]){display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-block:32px}
-#home::before{content:"";flex:2}
-#home::after{content:"";flex:3}
-#home nav{align-self:flex-start;margin-bottom:46px;line-height:1.2}
-#home nav a{display:block;padding:10px;margin-left:-10px;text-decoration:none}
-#home nav a:hover{text-decoration:underline}
 .page h1{font-size:34px;line-height:1.2;margin:72px 0 48px}
 .page p{margin:0 0 1.3em}
 .page h1:has(+.read){margin-bottom:10px}
@@ -24,18 +18,18 @@ h1,h2{font-weight:400;font-size:inherit;margin:0;text-wrap:balance}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}
 a.back{text-decoration:none;display:inline-block;padding:8px 0}
 .cup{height:1.8em;width:auto;vertical-align:-.05em}
+#home .back::before{content:"";display:inline-block;height:1.8em;vertical-align:-.05em}
 a:hover{text-decoration:underline;text-decoration-thickness:1px}
 :focus-visible{outline:1px solid;outline-offset:5px}
 .cover{display:block;width:100%;height:auto;margin:0 0 44px}
 .face{display:block;width:132px;height:132px;border-radius:50%;margin:0 0 36px}
 .end{margin-top:64px}
 [hidden]{display:none}
-@media(max-width:600px){body{font-size:20px}#home h1{font-size:38px}.page h1{font-size:29px;margin:48px 0 36px}}
+@media(max-width:600px){body{font-size:20px}#home h1{font-size:38px;margin-top:48px}.page h1{font-size:29px;margin:48px 0 36px}}
 @media(min-width:900px){
 body{font-size:25px}
 main{max-width:868px}
-#home h1{font-size:68px}
-#home nav{font-size:22px}
+#home h1{font-size:68px;margin-top:64px}
 #home p{margin-top:20px}
 .page h1{font-size:42px;margin:64px 0 48px}
 a.back{font-size:21px}

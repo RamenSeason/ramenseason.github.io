@@ -8,7 +8,10 @@ h1,h2{font-weight:400;font-size:inherit;margin:0;text-wrap:balance}
 #home h1{font-size:44px;line-height:1.1}
 #home p{margin:14px 0 0}
 #home h2{margin:88px 0 0}
-#home nav{margin-top:88px}
+#home header{display:flex;justify-content:space-between;align-items:baseline}
+#home nav{line-height:1.2}
+#home nav a{display:block;padding:10px;margin:-10px;text-decoration:none}
+#home nav a:hover{text-decoration:underline}
 .page h1{font-size:34px;line-height:1.2;margin:72px 0 48px}
 .page p{margin:0 0 1.3em}
 .page h1:has(+.read){margin-bottom:10px}
@@ -26,10 +29,12 @@ a:hover{text-decoration:underline;text-decoration-thickness:1px}
 .end{margin-top:64px}
 [hidden]{display:none}
 @media(max-width:600px){body{font-size:20px}#home h1{font-size:38px}.page h1{font-size:29px;margin:48px 0 36px}}
+@media(max-width:350px){#home h1{font-size:32px}}
 @media(min-width:900px){
 body{font-size:25px}
 main{max-width:868px}
 #home h1{font-size:68px}
+#home nav{font-size:22px}
 #home p{margin-top:20px}
 .page h1{font-size:42px;margin:64px 0 48px}
 a.back{font-size:21px}

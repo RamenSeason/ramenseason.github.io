@@ -96,7 +96,8 @@ del,ins{text-decoration:none}
 ins{margin-left:.16em;font:normal 1.32em/1 Pen,"EB Garamond",serif}
 del{position:relative;display:inline-block}
 .strike{position:absolute;left:-4%;top:8%;width:108%;height:100%;overflow:visible}
-/* How far the reader is: a thin line along the top that is full on the last page. */
+/* How far the reader is: a thin line along the top that is full on the page
+   that says where the founder is today, the end of the story, and stays full after it. */
 #bar{position:fixed;z-index:999;top:0;left:0;width:100%;height:4px;background:#c58f3338;pointer-events:none;transform:translateZ(0)}
 #bar i{display:block;width:0;height:100%;background:#c58f33}
 nav{flex:none;height:52px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--paper)}
@@ -160,7 +161,7 @@ body:not(.spread) .text{flex:1;display:flex}
 <section><div class="text"><div class=""><p>Most founders of early-stage startups don’t have funds, and what’s worse, their young ventures carry no trust and generate no visibility.</p><p>This makes it even more difficult to sell, hire, and fundraise.</p></div></div><div class="text"><div class="beat thought"><p>But what if we could help a little bit?</p></div></div></section>
 <section><div class="pic " style="--dark:#181517"><img src="morning.webp" alt="José Alberto writing in a notebook by the window in the morning, in slippers" style="object-position:50% 100%" draggable="false"></div><div class="text"><div class=""><p>Ramen Season tells the stories of early-stage founders: what they’re building, what inspires them, what they struggle with, and where they stand today.</p><p>For me, the recently unemployed thirty-three-year-old closeted writer, it’s the opportunity to write stories I like, about founders I admire, in my own voice.</p></div></div></section>
 <section><div class="text"><div class=""><p>And if I succeed with my vision, I will place their stories in front of the right audience:</p><p>customers who might need their product, talent who could be looking for their next challenge, and investors who should have them on their radar.</p></div></div><div class="pic logo" role="img" aria-label="Ramen Season"><svg viewBox="1.5 -5 28.6 37" aria-hidden="true"><path fill="#fff" d="M1.5 12.2H24.5V14.2H1.5ZM3.1 15.4H22.9L20.6 32H5.4ZM2.6-1.1 30-4.9 30.1-3.7 2.7.1ZM2.8 2 30-.6 30.1.6 2.9 3.2Z"/><path fill="none" stroke="#fff" stroke-width="1.4" d="M7-1V12.4M10.6-1.5V12.4M14.2-2V12.4"/></svg><span aria-hidden="true">Season</span></div></section>
-<section><div class="text"><div class="ending"><p><span><span>Dec 22, 2026: </span><span>On the day this story is written, Ramen Season has </span></span><span><span>zero readers, </span><span>zero subscribers, </span><span>and half a story.</span></span></p></div></div><div class="text"><div class="ending"><p class="find"><span><span>You can find José Alberto at </span><span><a href="mailto:hello@ramenseason.com">hello@ramenseason.com</a>. </span></span><span><span>He’s looking for his next big story.</span></span></p></div></div></section>
+<section><div class="text"><div class="ending today"><p><span><span>Dec 22, 2026: </span><span>On the day this story is written, Ramen Season has </span></span><span><span>zero readers, </span><span>zero subscribers, </span><span>and half a story.</span></span></p></div></div><div class="text"><div class="ending"><p class="find"><span><span>You can find José Alberto at </span><span><a href="mailto:hello@ramenseason.com">hello@ramenseason.com</a>. </span></span><span><span>He’s looking for his next big story.</span></span></p></div></div></section>
 <section><div class="text"><div class="closing"><p>Are you an early-stage founder, or do you know one whose story should be told?</p><p>Reach out to <br><a href="mailto:hello@ramenseason.com">hello@ramenseason.com</a></p><a class="cup" href="/" aria-label="Ramen Season, home"><svg viewBox="1.5 -5 28.6 37" aria-hidden="true"><path fill="#f3eee2" d="M1.5 12.2H24.5V14.2H1.5ZM3.1 15.4H22.9L20.6 32H5.4ZM2.6-1.1 30-4.9 30.1-3.7 2.7.1ZM2.8 2 30-.6 30.1.6 2.9 3.2Z"/><path fill="none" stroke="#f3eee2" stroke-width="1.4" d="M7-1V12.4M10.6-1.5V12.4M14.2-2V12.4"/></svg><span>Season</span></a></div></div></section>
 </template>
 <template id="footer"><div class="foot"><span><a href="/" aria-label="Ramen Season, home"><svg viewBox="1.5 -5 28.6 37" aria-hidden="true"><path fill="#1b1916" d="M1.5 12.2H24.5V14.2H1.5ZM3.1 15.4H22.9L20.6 32H5.4ZM2.6-1.1 30-4.9 30.1-3.7 2.7.1ZM2.8 2 30-.6 30.1.6 2.9 3.2Z"/><path fill="none" stroke="#1b1916" stroke-width="1.4" d="M7-1V12.4M10.6-1.5V12.4M14.2-2V12.4"/></svg><span>Season</span></a></span><span class="no"></span><span class="ep">Episode 0: José Alberto</span></div></template>
@@ -169,7 +170,7 @@ body:not(.spread) .text{flex:1;display:flex}
 const $=i=>document.getElementById(i), stage=$('stage'), book=$('book');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const story=[...$('story').content.children].map(s=>[...s.children]);
-let last=0, place=[], spread=null, sheets=[], pos=0, target=0, raf=0;
+let last=0, end=0, place=[], spread=null, sheets=[], pos=0, target=0, raf=0;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 
 function face(cls,...kids){
@@ -231,6 +232,8 @@ function build(){
     book.append(d); return d;
   });
   last=place.length-1;
+  const faces=sheets.flatMap(d=>[...d.children]);
+  end=Math.ceil(faces.findIndex(f=>f.querySelector('.today'))/2);
 }
 function layout(){
   const W=stage.clientWidth, H=stage.clientHeight, wide=innerWidth>=760&&innerWidth>innerHeight*1.05;
@@ -266,7 +269,7 @@ function layout(){
   draw();
 }
 function draw(){
-  $('bar').firstChild.style.width=100*pos/last+'%';
+  $('bar').firstChild.style.width=100*Math.min(1,pos/end)+'%';
   sheets.forEach((el,i)=>{
     const p=clamp(pos-i,0,1), lift=Math.sin(p*Math.PI);
     const seen=p<1?i<=Math.ceil(pos):spread&&i===Math.ceil(pos)-1||spread&&i===Math.floor(pos)-1;

@@ -60,6 +60,8 @@ h1{margin:.1em 0 .28em;font-weight:400;font-size:5.9cqw;line-height:1.15}
 .foot svg{height:1.75em;width:auto;margin-right:.2em;vertical-align:bottom}
 .foot .no{flex:none;font-size:16px}
 .foot .ep{text-align:right;white-space:nowrap}
+.foot.bare{color:#f3eee2;text-shadow:0 0 8px #000,0 0 3px #000}
+.foot.bare>:not(.no){visibility:hidden}
 .spread .foot{inset:auto 11% 26px;font-size:16px}
 .spread .back{left:-1px} /* overlaps the spine, so no light line shows between the halves */
 .over{position:absolute;z-index:1;left:15%;top:53%;width:67%;color:#f6f1e6;font-size:var(--fs,20px);line-height:1.5;text-shadow:0 0 14px #0b0d14,0 0 5px #0b0d14}
@@ -208,10 +210,12 @@ function build(){
     });
   }
   // Pages with words carry the footer and their number; the cover is page 0.
+  // On phones a full-page picture carries only the number, in the same place.
   const number=(face,n)=>{
-    if(!face.querySelector('.text'))return;
+    const bare=!face.querySelector('.text');
+    if(bare&&(spread||!n||!face.querySelector('.pic')))return;
     const f=$('footer').content.firstElementChild.cloneNode(true);
-    f.querySelector('.no').textContent=n; face.append(f);
+    f.querySelector('.no').textContent=n; f.classList.toggle('bare',bare); face.append(f);
   };
   sheets=list.map(([front,back],i)=>{
     const d=document.createElement('div'); d.className='sheet';

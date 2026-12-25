@@ -93,28 +93,26 @@ h1{margin:.1em 0 .28em;font-weight:400;font-size:5.9cqw;line-height:1.15}
 .spread .face:has(.closing)::after{content:none}
 .closing p a{color:#dba445}
 .closing p+p{margin-top:1.6em}
-.text:has(.closing){padding-bottom:24px}
-.spread .text:has(.closing){padding-bottom:36px}
-.text .closing p+p{margin-top:calc(1.6em*var(--gap,1))}
-.text .closing .next .note{margin-top:.9em;font-size:15px;line-height:1.5;color:#f3eee2b3}
-.text .closing .cup{margin-top:calc(3.4em*var(--gap,1))}
-.next{margin-top:calc(3.6em*var(--gap,1))}
-.next p{margin:0}
-.next .whole{white-space:nowrap}
-.ask{display:flex;max-width:260px;margin:0 auto;border:0;border-bottom:1px solid #f3eee24d}
+.next{position:absolute;inset:auto 24px 18px;text-align:center}
+.text .closing .next p{margin:0;font-size:14px;line-height:1.4;color:#f3eee299}
+.ask{display:flex;width:240px;margin:0 auto 9px;border-bottom:1px solid #f3eee233}
 .ask:focus-within{border-color:#dba445}
 .next [hidden]{display:none}
-.next .note{margin-top:1.3em}
-.text .closing .next .small{margin-top:.5em;font-size:13px;line-height:1.5}
-.next .small a{display:inline-block;padding:6px 10px;color:#f3eee28c;text-decoration:none}
+.text .closing .next .small{position:absolute;right:0;bottom:0;font-size:13px;line-height:19.6px}
+.next .small a{color:#f3eee280;text-decoration:none}
+.next .small a::after{content:"";position:absolute;inset:-14px -14px -10px}
 .next .small a:hover{text-decoration:underline}
-.next .done.done{margin:0;font-size:17px;color:#dba445}
+.text .closing .next .done{font-size:16px;color:#dba445}
 .next input,.next button{font:inherit;font-size:16px;line-height:1.2;margin:0;border:0;border-radius:0;appearance:none;-webkit-appearance:none}
-.next input{flex:1;min-width:0;padding:.6em 0;background:none;color:#f3eee2;outline:none;user-select:text;-webkit-user-select:text}
-.next input::placeholder{color:#f3eee28c;opacity:1}
-.next button{flex:none;width:auto;height:auto;padding:.6em 0 .6em .9em;background:none;color:#f3eee2b3;white-space:nowrap;cursor:pointer}
+.next input{flex:1;min-width:0;padding:.4em 0;background:none;color:#f3eee2;outline:none;user-select:text;-webkit-user-select:text}
+.next input::placeholder{color:#f3eee280;opacity:1}
+.next button{flex:none;width:auto;height:auto;padding:.4em 0 .4em .9em;background:none;color:#f3eee2b3;white-space:nowrap;cursor:pointer}
 .next button:hover{color:#f3eee2}
 .next button:focus-visible{outline:2px solid #dba445;outline-offset:2px}
+.spread .next input,.spread .next button{font-size:15px}
+/* Small phones: the cup moves up a little to make room. */
+@media(max-width:759px) and (max-height:610px){body:not(.spread) .text:has(.closing){padding:14px 24px 106px}.closing .cup.cup{margin-top:1.1em}}
+@media(max-width:350px){.text .closing .next p{font-size:13px}}
 .closing .cup{display:table;margin:3.4em auto 0;padding:12px;font-size:17px;line-height:1;text-decoration:none}
 .cup svg{height:1.75em;width:auto;margin-right:.2em;vertical-align:bottom}
 .said{font-style:italic}
@@ -188,7 +186,7 @@ body:not(.spread) .text{flex:1;display:flex}
 <section><div class="pic " style="--dark:#181517"><img src="morning.webp" alt="José Alberto writing in a notebook by the window in the morning, in slippers" style="object-position:50% 100%" draggable="false"></div><div class="text"><div class=""><p>Ramen Season tells the stories of early-stage founders: what they’re building, what inspires them, what they struggle with, and where they stand today.</p><p>For me, the recently unemployed thirty-three-year-old closeted writer, it’s the opportunity to write stories I like, about founders I admire, in my own voice.</p></div></div></section>
 <section><div class="text"><div class=""><p>And if I succeed with my vision, I will place their stories in front of the right audience:</p><p>customers who might need their product, talent who could be looking for their next challenge, and investors who should have them on their radar.</p></div></div><div class="pic logo" role="img" aria-label="Ramen Season"><svg viewBox="1.5 -5 28.6 37" aria-hidden="true"><path fill="#fff" d="M1.5 12.2H24.5V14.2H1.5ZM3.1 15.4H22.9L20.6 32H5.4ZM2.6-1.1 30-4.9 30.1-3.7 2.7.1ZM2.8 2 30-.6 30.1.6 2.9 3.2Z"/><path fill="none" stroke="#fff" stroke-width="1.4" d="M7-1V12.4M10.6-1.5V12.4M14.2-2V12.4"/></svg><span aria-hidden="true">Season</span></div></section>
 <section><div class="text"><div class="ending today"><p><span><span><b>Dec 22, 2026: </b></span><span>On the day this story is written, Ramen Season has </span></span><span><span><b>zero readers, </b></span><span><b>zero subscribers, </b></span><span><b>and half a story.</b></span></span></p></div></div><div class="text"><div class="ending"><p class="find"><span><span>You can find José Alberto at </span><span><a href="mailto:hello@ramenseason.com">hello@ramenseason.com</a>. </span></span><span><span>He’s looking for his next big story.</span></span></p></div><p class="by">Story written by José Alberto, <br>from the same couch in Barcelona.</p></div></section>
-<section><div class="text"><div class="closing"><p>Are you an early-stage founder with a story, or do you know one whose story should be told?</p><p>Reach out to <br><a href="mailto:hello@ramenseason.com">hello@ramenseason.com</a></p><form class="next" action="https://app.kit.com/forms/10383096/subscriptions" method="post"><div class="ask"><input type="email" name="email_address" title="" required autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email"><button>Subscribe</button></div><p class="note">Why subscribe?<br>I’m not sure… maybe don’t subscribe.<br>Ok, no, wait! Plz subscribe.</p><p class="small"><a href="/privacy/">Privacy</a></p><p class="done" role="status" hidden>Thank you. Check your inbox to confirm.</p></form><a class="cup" href="/" aria-label="Ramen Season, home"><svg viewBox="1.5 -5 28.6 37" aria-hidden="true"><path fill="#f3eee2" d="M1.5 12.2H24.5V14.2H1.5ZM3.1 15.4H22.9L20.6 32H5.4ZM2.6-1.1 30-4.9 30.1-3.7 2.7.1ZM2.8 2 30-.6 30.1.6 2.9 3.2Z"/><path fill="none" stroke="#f3eee2" stroke-width="1.4" d="M7-1V12.4M10.6-1.5V12.4M14.2-2V12.4"/></svg><span>Season</span></a></div></div></section>
+<section><div class="text"><div class="closing"><p>Are you an early-stage founder with a story, or do you know one whose story should be told?</p><p>Reach out to <br><a href="mailto:hello@ramenseason.com">hello@ramenseason.com</a></p><a class="cup" href="/" aria-label="Ramen Season, home"><svg viewBox="1.5 -5 28.6 37" aria-hidden="true"><path fill="#f3eee2" d="M1.5 12.2H24.5V14.2H1.5ZM3.1 15.4H22.9L20.6 32H5.4ZM2.6-1.1 30-4.9 30.1-3.7 2.7.1ZM2.8 2 30-.6 30.1.6 2.9 3.2Z"/><path fill="none" stroke="#f3eee2" stroke-width="1.4" d="M7-1V12.4M10.6-1.5V12.4M14.2-2V12.4"/></svg><span>Season</span></a><form class="next" action="https://app.kit.com/forms/10383096/subscriptions" method="post"><div class="ask"><input type="email" name="email_address" title="" required autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email"><button>Subscribe</button></div><p class="note">Why subscribe? I’m not sure… maybe don’t subscribe.<br>Ok, no, wait! Plz subscribe.</p><p class="small"><a href="/privacy/">Privacy</a></p><p class="done" role="status" hidden>Thank you. Check your inbox to confirm.</p></form></div></div></section>
 </template>
 <template id="footer"><div class="foot"><span><a href="/" aria-label="Ramen Season, home"><svg viewBox="1.5 -5 28.6 37" aria-hidden="true"><path fill="#1b1916" d="M1.5 12.2H24.5V14.2H1.5ZM3.1 15.4H22.9L20.6 32H5.4ZM2.6-1.1 30-4.9 30.1-3.7 2.7.1ZM2.8 2 30-.6 30.1.6 2.9 3.2Z"/><path fill="none" stroke="#1b1916" stroke-width="1.4" d="M7-1V12.4M10.6-1.5V12.4M14.2-2V12.4"/></svg><span>Season</span></a></span><span class="no"></span><span class="ep">Episode 0: José Alberto</span></div></template>
 <script>
@@ -273,7 +271,7 @@ function layout(){
     book.style.setProperty('--w',w+'px'); book.style.setProperty('--h',h+'px');
   }
   // One text size for the whole book: the largest at which every page fits.
-  const all=[...book.querySelectorAll('.text')], last=all.find(t=>t.querySelector('.closing')), texts=all.filter(t=>t!==last), caps=spread?[]:[...book.querySelectorAll('.cap')];
+  const texts=[...book.querySelectorAll('.text')], caps=spread?[]:[...book.querySelectorAll('.cap')];
   // On phones the words at the foot of a picture end at the same height, well above the bottom.
   const low=Math.min(92,Math.round(H*.14));
   book.style.setProperty('--low',low+'px'); book.style.setProperty('--high',Math.round(H*.18)+'px');
@@ -281,12 +279,6 @@ function layout(){
   for(let s=spread?25:23;s>=16;s-=.5){
     book.style.setProperty('--fs',s+'px');
     if(texts.every(t=>t.scrollHeight<=t.clientHeight+1)&&caps.every(c=>(c.closest('.high')||c.offsetHeight-90<=H*.56)))break;
-  }
-  if(last){
-    last.style.setProperty('--air',.35); last.style.removeProperty('--fs');
-    const fits=()=>last.scrollHeight<=last.clientHeight+1;
-    for(let g=1;g>=.4;g-=.1){last.style.setProperty('--gap',g); if(fits())break}
-    for(let s=parseFloat(book.style.getPropertyValue('--fs'));s>=14&&!fits();s-=.5)last.style.setProperty('--fs',s+'px');
   }
   // Pages with room to spare get more space between lines and paragraphs.
   for(const t of texts)for(let a=1;a>=0;a-=.1){

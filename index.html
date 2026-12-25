@@ -16,12 +16,68 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/style.css?v=4b1e21ab">
+<style>
+.more{font:inherit;font-size:20px;line-height:1.6;margin:0 0 0 1.4em;padding:8px 0;border:0;background:none;color:inherit;appearance:none;-webkit-appearance:none;cursor:pointer}
+.more:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.ask{display:flex;max-width:21em;border:1px solid #1b191659;border-radius:3px}
+.ask:focus-within{border-color:var(--ink)}
+.ask input,.ask button{font:inherit;font-size:max(17px,.82em);line-height:1.2;margin:0;border:0;border-radius:0;appearance:none;-webkit-appearance:none}
+.ask input{flex:1;min-width:0;padding:.65em .8em;background:none;color:inherit;outline:none}
+.ask input::placeholder{color:#6f6a62;opacity:1}
+.ask button{flex:none;padding:.65em .9em;background:var(--ink);color:var(--bg);white-space:nowrap;cursor:pointer}
+.ask button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.next{margin-top:72px}
+#home .done{margin:0}
+#home .note{margin:28px 0 0}
+#home .small{margin:20px 0 0;font-size:16px}
+.small a{color:#6f6a62;text-decoration:none;display:inline-block;padding:6px 0}
+.small a:hover{text-decoration:underline}
+#home [hidden]{display:none}
+#home .home::before{content:none}
+@media(max-width:600px){.next{margin-top:48px}}
+@media(min-width:900px){.next{margin-top:64px}}
+@media(min-width:601px){.more{font-size:21px}}
+</style>
 </head><body>
 
 <main id="home">
-<nav><a class="back" href="/about/">About</a></nav>
+<nav><a class="back" href="/about/">About</a><button type="button" class="more">Subscribe</button><a class="back home" href="/" hidden><img class="cup" src="/ramen-cup.svg" width="29" height="37" alt="Ramen"> Season</a></nav>
+<form class="next" action="https://app.kit.com/forms/10383096/subscriptions" method="post" hidden><div class="ask" ><input type="email" name="email_address" title="" required autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email"><button>Subscribe</button></div><p class="note">Will I spam you? Baby, I don’t have the time.<br>One email per story.</p><p class="small"><a href="/privacy/">Privacy</a></p><p class="done" role="status" hidden>Thank you. Check your inbox to confirm.</p></form>
 <h1>Ramen Season</h1>
 <p>Stories about founders, before anyone&nbsp;knows&nbsp;them.</p>
 <h2><a href="/episode-0/">Episode 0: José&nbsp;Alberto, Ramen Season</a></h2>
 </main>
+<script>
+function thanks(f){
+  for(const e of f.querySelectorAll('.ask,.note,.small'))e.hidden=true; f.querySelector('.done').hidden=false;
+}
+async function send(f){
+  const button=f.querySelector('.ask button'), email=f.querySelector('input');
+  if(button.disabled)return;
+  button.disabled=true;
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    const answer=await r.json();
+    if(answer.status==='success')thanks(f);
+    // Kit sometimes wants to check that the reader is a person, on a page of its own.
+    else if(/^https:/.test(answer.url||''))location.href=answer.url;
+    else{
+      email.addEventListener('input',()=>email.setCustomValidity(''),{once:true});
+      email.setCustomValidity('Please check your email address.'); email.reportValidity();
+    }
+  }catch{ f.submit(); } // No readable answer: send it the plain way, which ends on Kit's own page.
+  button.disabled=false;
+}
+const home=document.querySelector('#home'), form=home.querySelector('.next'), word=home.querySelector('.more'), back=home.querySelector('.home');
+let pushed=false;
+function only(open){
+  for(const e of [...home.children,...home.querySelector('nav').children]) if(e.tagName!=='NAV') e.hidden=(e===form||e===back)!==open;
+  if(open) form.querySelector('input').focus();
+}
+word.addEventListener('click',()=>{ only(true); try{ history.pushState({subscribe:1},''); pushed=true; }catch{} });
+back.addEventListener('click',e=>{ e.preventDefault(); only(false); word.focus(); if(pushed){ pushed=false; history.back(); } });
+addEventListener('popstate',e=>{ const open=!!(e.state&&e.state.subscribe); pushed=open; only(open); });
+form.addEventListener('submit',e=>{e.preventDefault();send(form)});
+</script>
+
 </body></html>

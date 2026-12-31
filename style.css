@@ -7,7 +7,16 @@ main{max-width:620px;margin:auto;padding:clamp(72px,16vh,170px) 24px 120px}
 h1,h2{font-weight:400;font-size:inherit;margin:0;text-wrap:balance}
 #home h1{font-size:44px;line-height:1.1;margin-top:72px}
 #home p{margin:14px 0 0}
-#home h2{margin:88px 0 0}
+/* One small cover per story, newest first, all touching */
+.minis{display:grid;grid-template-columns:repeat(4,133px);margin-top:64px}
+.mini{position:relative;aspect-ratio:4/5;color:#f3eee2;overflow:hidden;transition:filter .25s}
+.mini,.mini:hover{text-decoration:none}
+.mini:hover{filter:brightness(1.2)}
+.mini img{display:block;width:100%;height:100%;object-fit:cover}
+.mini::after{content:"";position:absolute;inset:0;background:linear-gradient(#070a12b3,transparent 32%),linear-gradient(transparent 48%,#070a12e6 82%)}
+.mini small,.mini h2{position:absolute;z-index:1;left:8%;line-height:1.2}
+.mini small{top:5%;font-size:18px}
+.mini h2{right:6%;bottom:6%;font-size:15px}
 .page h1{font-size:34px;line-height:1.2;margin:72px 0 48px}
 .page p{margin:0 0 1.3em}
 .page h1:has(+.read){margin-bottom:10px}
@@ -26,12 +35,14 @@ a:hover{text-decoration:underline;text-decoration-thickness:1px}
 .page .unseen{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .end{margin-top:64px}
 [hidden]{display:none}
-@media(max-width:600px){body{font-size:20px}#home h1{font-size:38px;margin-top:48px}.page h1{font-size:29px;margin:48px 0 36px}.face{margin-top:48px}}
+@media(max-width:600px){body{font-size:20px}#home h1{font-size:38px;margin-top:48px}.page h1{font-size:29px;margin:48px 0 36px}.face{margin-top:48px}.minis{grid-template-columns:repeat(2,minmax(0,152px));margin-top:48px}}
 @media(min-width:900px){
 body{font-size:25px}
 main{max-width:868px}
 #home h1{font-size:68px;margin-top:64px}
 #home p{margin-top:20px}
+.minis{grid-template-columns:repeat(4,170px)}
+.mini h2{font-size:17px}
 .page h1{font-size:42px;margin:64px 0 48px}
 a.back{font-size:21px}
 .page .read{font-size:19px;margin-bottom:40px}
